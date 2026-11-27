@@ -21,9 +21,10 @@ public class MetallurgicalRecipeProvider extends RecipeProvider implements ICond
     {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetallurgicalBlocks.BRICK_FURNACE.get(),1)
                 .pattern("BBB")
-                .pattern("B B")
+                .pattern("BAB")
                 .pattern("BCB")
                 .define('B', Items.BRICKS)
+                .define('A', Items.BRICK)
                 .define('C', Items.CAMPFIRE)
                 .unlockedBy("has_bricks", has(Items.BRICKS))
                 .save(recipeOutput, "metallurgical:craftng/brick_furnace");
