@@ -1,10 +1,8 @@
 package com.salvo.metallurgical.registry;
 
 import com.salvo.metallurgical.Metallurgical;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +21,7 @@ public class MetallurgicalCreativeModeTabs
                     .displayItems((itemDisplayParameters, output) ->
                     {
                         output.accept(MetallurgicalBlocks.BRICK_FURNACE);
+                        output.accept(MetallurgicalItems.CRUCIBLE_ITEM);
                         output.accept(MetallurgicalBlocks.FIRECLAY);
                     })
                     .build()

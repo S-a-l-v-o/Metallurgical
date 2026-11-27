@@ -2,6 +2,7 @@ package com.salvo.metallurgical.registry;
 
 import com.salvo.metallurgical.Metallurgical;
 import com.salvo.metallurgical.block.BrickFurnaceBlock;
+import com.salvo.metallurgical.block.CrucibleBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -18,25 +19,40 @@ public class MetallurgicalBlocks
 {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Metallurgical.MOD_ID);
 
-    public static final DeferredBlock<Block> FIRECLAY = registerBlock("fireclay",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.WET_GRASS)
-                    .strength(1.0F,2.0F)
-                    .mapColor(MapColor.COLOR_RED)
-            )
-    );
+    public static final DeferredBlock<Block> FIRECLAY =
+            registerBlock(
+                    "fireclay",
+                    () -> new Block(BlockBehaviour.Properties.of()
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.MUD)
+                            .strength(1.0F,2.0F)
+                            .mapColor(MapColor.COLOR_RED)
+                    )
+            );
 
-    public static final DeferredBlock<Block> BRICK_FURNACE = registerBlock("brick_furnace",
-            () -> new BrickFurnaceBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
-                    .strength(2.0F,6.0F)
-                    .mapColor(MapColor.COLOR_RED)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
-                    .lightLevel(state -> state.getValue(BrickFurnaceBlock.LIT) ? 13 : 0)
-            )
-    );
+    public static final DeferredBlock<Block> BRICK_FURNACE =
+            registerBlock(
+                    "brick_furnace",
+                    () -> new BrickFurnaceBlock(BlockBehaviour.Properties.of()
+                            .sound(SoundType.STONE)
+                            .strength(2.0F,6.0F)
+                            .mapColor(MapColor.COLOR_RED)
+                            .requiresCorrectToolForDrops()
+                            .noOcclusion()
+                            .lightLevel(state -> state.getValue(BrickFurnaceBlock.LIT) ? 13 : 0)
+                    )
+            );
+
+    public static final DeferredBlock<Block> CRUCIBLE_BLOCK =
+            BLOCKS.register(
+                    "crucible",
+                    () -> new CrucibleBlock(BlockBehaviour.Properties.of()
+                            .sound(SoundType.DECORATED_POT)
+                            .strength(1.0F, 3.0F)
+                            .mapColor(MapColor.COLOR_PINK)
+                            .lightLevel(state -> state.getValue(CrucibleBlock.HOT) ? 10 : 0)
+                    )
+            );
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block)
     {
