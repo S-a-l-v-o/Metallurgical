@@ -14,9 +14,9 @@ public class MetallurgicalRecipes
 
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Metallurgical.MOD_ID);
 
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BrickFurnaceRecipe>> BRICK_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("brick_furnace_melting", BrickFurnaceRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FurnaceMeltingRecipe>> BRICK_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("brick_furnace_melting", FurnaceMeltingRecipe.Serializer::new);
 
-    public static final DeferredHolder<RecipeType<?>, RecipeType<BrickFurnaceRecipe>> BRICK_FURNACE_TYPE = RECIPE_TYPES.register("brick_furnace_melting", () -> new RecipeType<BrickFurnaceRecipe>()
+    public static final DeferredHolder<RecipeType<?>, RecipeType<FurnaceMeltingRecipe>> FURNACE_MELTING = RECIPE_TYPES.register("brick_furnace_melting", () -> new RecipeType<FurnaceMeltingRecipe>()
     {
         @Override
         public String toString()
