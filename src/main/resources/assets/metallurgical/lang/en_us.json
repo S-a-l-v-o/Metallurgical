@@ -1,6 +1,7 @@
 {
   "block.metallurgical.brick_furnace": "Brick Furnace",
   "block.metallurgical.fireclay": "Fireclay",
+  "block.metallurgical.crucible": "Crucible",
 
   "creativemodetab.metallurgical.metallurgical_tab": "Metallurgical"
 }
