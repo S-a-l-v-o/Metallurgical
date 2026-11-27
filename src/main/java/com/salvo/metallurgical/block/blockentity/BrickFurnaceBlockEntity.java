@@ -1,13 +1,16 @@
 package com.salvo.metallurgical.block.blockentity;
 
 import com.salvo.metallurgical.block.BrickFurnaceBlock;
-import com.salvo.metallurgical.recipe.BrickFurnaceRecipe;
-import com.salvo.metallurgical.recipe.BrickFurnaceRecipeInput;
+import com.salvo.metallurgical.item.component.MDataComponents;
+import com.salvo.metallurgical.recipe.FurnaceMeltingInput;
+import com.salvo.metallurgical.recipe.FurnaceMeltingRecipe;
 import com.salvo.metallurgical.recipe.MetallurgicalRecipes;
 import com.salvo.metallurgical.registry.MetallurgicalBlockEntities;
+import com.salvo.metallurgical.registry.MetallurgicalItems;
 import com.salvo.metallurgical.screen.BrickFurnaceMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -33,11 +36,14 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
@@ -89,14 +95,13 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     }
 
     // -----------------------------
-    // Container/BE Inventory
+    // inventory handling
     // -----------------------------
     private static final int[] INPUT_SLOTS = {0,1,2,3};
     private static final int INPUT_SLOTS_SIZE = 4;
     private static final int FUEL_SLOT = 4;
-    private static final int CRUCIBLE_SLOT = 5;
-    private static final int OUTPUT_SLOT = 6;
-    private static final int INVENTORY_SIZE = 7;
+    private static final int OUTPUT_SLOT = 5;
+    private static final int INVENTORY_SIZE = 6;
 
     public final ItemStackHandler itemHandler = new ItemStackHandler(INVENTORY_SIZE)
     {
@@ -128,9 +133,9 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
         Containers.dropContents(this.level, this.worldPosition, inventory);
     }
 
-    public List<ItemStack> getInputItems()
+    public NonNullList<ItemStack> getInputItems()
     {
-        List<ItemStack> inputItems = new ArrayList<>();
+        NonNullList<ItemStack> inputItems = NonNullList.create();
         for (int i = 0; i < INPUT_SLOTS_SIZE; i++)
         {
             if (!itemHandler.getStackInSlot(i).isEmpty())
@@ -156,8 +161,9 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
         }
         this.storedExperience = 0.0F;
     }
+
     // -----------------------------
-    // Client & Server Ticking
+    // tick logic
     // -----------------------------
     public void clientTick(Level level, BlockPos blockPos, BlockState blockState)
     {
@@ -229,7 +235,7 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     }
 
     // -----------------------------
-    // Recipe Logic
+    // recipe logic
     // -----------------------------
     private boolean validFuelInFuelSlot()
     {
@@ -243,31 +249,47 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
 
     private boolean canMelt()
     {
-        Optional<RecipeHolder<BrickFurnaceRecipe>> currentRecipe = getCurrentRecipe();
+        Optional<RecipeHolder<FurnaceMeltingRecipe>> currentRecipe = getCurrentRecipe();
         if (currentRecipe.isEmpty()) return false;
-        this.maxMeltingProgress = currentRecipe.get().value().recipeMeltingTime();
-        this.recipeExperience = currentRecipe.get().value().recipeExperience();
-        ItemStack outputItemStack = currentRecipe.get().value().recipeOutputItemStack();
-        return canInsertAmountIntoOutputSlot(outputItemStack.getCount()) && canInsertItemStackIntoOutputSlot(outputItemStack);
+        this.maxMeltingProgress = currentRecipe.get().value().meltingTime();
+        this.recipeExperience = currentRecipe.get().value().experience();
+        FluidStack outputFluid = currentRecipe.get().value().outputFluidStack();
+        return canDepositFluidIntoCrucible(outputFluid);
     }
 
-    private Optional<RecipeHolder<BrickFurnaceRecipe>> getCurrentRecipe()
+    private Optional<RecipeHolder<FurnaceMeltingRecipe>> getCurrentRecipe()
     {
-        List<ItemStack> inputItemStacks = getInputItems();
-        return this.level.getRecipeManager().getRecipeFor(MetallurgicalRecipes.BRICK_FURNACE_TYPE.get(), new BrickFurnaceRecipeInput(inputItemStacks), level);
+        NonNullList<ItemStack> inputItemStacks = getInputItems();
+        return this.level.getRecipeManager().getRecipeFor(MetallurgicalRecipes.FURNACE_MELTING.get(), new FurnaceMeltingInput(inputItemStacks), level);
     }
 
-    private boolean canInsertItemStackIntoOutputSlot(ItemStack outputItemStack)
+    private boolean canDepositFluidIntoCrucible(FluidStack outputFluid)
     {
-        return itemHandler.getStackInSlot(OUTPUT_SLOT).isEmpty() || itemHandler.getStackInSlot(OUTPUT_SLOT).getItem() == outputItemStack.getItem();
-    }
+        ItemStack crucibleItemStack = itemHandler.getStackInSlot(OUTPUT_SLOT).copy();
+        if (crucibleItemStack.isEmpty()) return false;
+        if (crucibleItemStack.is(MetallurgicalItems.CRUCIBLE_ITEM.get()))
+        {
+            FluidHandlerItemStack fluidHandler = (FluidHandlerItemStack) crucibleItemStack.getCapability(Capabilities.FluidHandler.ITEM);
+            if (fluidHandler != null)
+            {
+                FluidStack crucibleFluid = fluidHandler.getFluid().copy();
+                int crucibleCapacity = fluidHandler.getTankCapacity(0);
 
-    private boolean canInsertAmountIntoOutputSlot(int outputStackSize)
-    {
-        int maxStackSize = itemHandler.getStackInSlot(OUTPUT_SLOT).isEmpty() ? 64 : itemHandler.getStackInSlot(OUTPUT_SLOT).getMaxStackSize();
-        int currentStackSize = itemHandler.getStackInSlot(OUTPUT_SLOT).getCount();
+                if (crucibleFluid.isEmpty())
+                {
+                    return outputFluid.getAmount() <= crucibleCapacity;
+                }
+                else
+                {
+                    if (outputFluid.is(crucibleFluid.getFluid()))
+                    {
+                        return outputFluid.getAmount() + crucibleFluid.getAmount() <= crucibleCapacity;
+                    }
+                }
+            }
+        }
 
-        return outputStackSize + currentStackSize <= maxStackSize;
+        return false;
     }
 
     private void increaseMeltingProgress()
@@ -306,23 +328,22 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
 
     private void meltInputIntoOutput()
     {
-        Optional<RecipeHolder<BrickFurnaceRecipe>> currentRecipe = getCurrentRecipe();
+        Optional<RecipeHolder<FurnaceMeltingRecipe>> currentRecipe = getCurrentRecipe();
 
-        ItemStack recipeOutputItemStack = currentRecipe.get().value().recipeOutputItemStack();
-        List<ItemStack> recipeInputItemStacks = new ArrayList<>();
-        for (Ingredient ingredient: currentRecipe.get().value().recipeIngredients())
+        NonNullList<ItemStack> recipeInputItems = NonNullList.create();
+        for (Ingredient ingredient : currentRecipe.get().value().ingredients())
         {
             if (!ingredient.hasNoItems())
             {
-                recipeInputItemStacks.add(ingredient.getItems()[0]);
+                recipeInputItems.add(ingredient.getItems()[0]);
             }
         }
 
-        for (ItemStack recipeInput : recipeInputItemStacks)
+        for (ItemStack recipeInputItem : recipeInputItems)
         {
             for (int i = 0; i < INPUT_SLOTS_SIZE; i++)
             {
-                if (!itemHandler.getStackInSlot(i).isEmpty() && itemHandler.getStackInSlot(i).is(recipeInput.getItem()))
+                if (!itemHandler.getStackInSlot(i).isEmpty() && itemHandler.getStackInSlot(i).is(recipeInputItem.getItem()))
                 {
                     itemHandler.extractItem(i, 1, false);
                     break;
@@ -330,7 +351,16 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
             }
         }
 
-        itemHandler.setStackInSlot(OUTPUT_SLOT, new ItemStack(recipeOutputItemStack.getItem(), recipeOutputItemStack.getCount() + itemHandler.getStackInSlot(OUTPUT_SLOT).getCount()));
+        ItemStack crucibleItemStack = itemHandler.getStackInSlot(OUTPUT_SLOT).copy();
+        FluidStack recipeFluid = currentRecipe.get().value().outputFluidStack();
+        FluidHandlerItemStack fluidHandler = (FluidHandlerItemStack) crucibleItemStack.getCapability(Capabilities.FluidHandler.ITEM);
+        if (fluidHandler != null)
+        {
+            fluidHandler.fill(recipeFluid, IFluidHandler.FluidAction.EXECUTE);
+            crucibleItemStack.set(MDataComponents.CRUCIBLE_FLUID_CONTENTS.get(), SimpleFluidContent.copyOf(fluidHandler.getFluid()));
+        }
+        itemHandler.setStackInSlot(OUTPUT_SLOT, crucibleItemStack);
+
         this.meltingProgress = 0;
         if (!(this.storedExperience > 2048))
         {
@@ -340,7 +370,7 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     }
 
     // -----------------------------
-    // Menu & GUI
+    // menu and GUI
     // -----------------------------
     @Override
     public Component getDisplayName()
@@ -355,15 +385,17 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     }
 
     // -----------------------------
-    // NBT & Data
+    // data storage and syncing
     // -----------------------------
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         tag.put("brick_furnace.inventory", itemHandler.serializeNBT(registries));
-        tag.putInt("brick_furnace.melting_progress", meltingProgress);
         tag.putInt("brick_furnace.max_melting_progress", maxMeltingProgress);
+        tag.putInt("brick_furnace.melting_progress", meltingProgress);
+        tag.putInt("brick_furnace.max_fuel_time", maxBurnTime);
         tag.putInt("brick_furnace.fuel_time", burnTime);
+        tag.putFloat("brick_furnace.experience", storedExperience);
 
         super.saveAdditional(tag, registries);
     }
@@ -372,9 +404,11 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         itemHandler.deserializeNBT(registries, tag.getCompound("brick_furnace.inventory"));
-        meltingProgress = tag.getInt("brick_furnace.melting_progress");
         maxMeltingProgress = tag.getInt("brick_furnace.max_melting_progress");
+        meltingProgress = tag.getInt("brick_furnace.melting_progress");
+        maxBurnTime = tag.getInt("brick_furnace.max_fuel_time");
         burnTime = tag.getInt("brick_furnace.fuel_time");
+        storedExperience = tag.getFloat("brick_furnace.experience");
 
         super.loadAdditional(tag, registries);
     }
