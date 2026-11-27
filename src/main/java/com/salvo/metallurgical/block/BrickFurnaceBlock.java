@@ -51,7 +51,7 @@ public class BrickFurnaceBlock extends BaseEntityBlock implements EntityBlock
     }
 
     // -----------------------------
-    // Block States
+    // Block State
     // -----------------------------
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -128,7 +128,7 @@ public class BrickFurnaceBlock extends BaseEntityBlock implements EntityBlock
     {
         if (level.isClientSide())
         {
-            return createTickerHelper(blockEntityType,MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.clientTick(level1, blockPos, blockState));
+            return createTickerHelper(blockEntityType, MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.clientTick(level1, blockPos, blockState));
         }
 
         return createTickerHelper(blockEntityType, MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.serverTick(level1, blockPos, blockState));
