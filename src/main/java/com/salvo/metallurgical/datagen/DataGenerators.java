@@ -33,6 +33,7 @@ public class DataGenerators
         generator.addProvider(event.includeServer(), blockTagsProvider);
         generator.addProvider(event.includeServer(), new MetallurgicalItemTagsProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
 
+        generator.addProvider(event.includeClient(), new MetallurgicalItemModelsProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeServer(), new MetallurgicalBlockStateProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeServer(), new MetallurgicalRecipeProvider(packOutput, lookupProvider));
     }
