@@ -18,10 +18,15 @@ public class BrickFurnaceScreen extends AbstractContainerScreen<BrickFurnaceMenu
         super(menu, playerInventory, title);
     }
 
+    // -----------------------------
+    // rendering
+    // -----------------------------
     @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY)
     {
-        //left empty to prevent "inventory" text from rendering in menu
+        // ----------------------------------------------------
+        // left empty to prevent "inventory" text from rendering
+        // ----------------------------------------------------
     }
 
     @Override
@@ -35,15 +40,15 @@ public class BrickFurnaceScreen extends AbstractContainerScreen<BrickFurnaceMenu
         int y = (height - imageHeight) / 2;
 
         guiGraphics.blit(GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
-        renderArrowProgress(guiGraphics,x + 98,y + 45);
-        renderFuelBurning(guiGraphics, x + 42, y + 43);
+        renderArrowProgress(guiGraphics,x + 77,y + 45);
+        renderFuelBurning(guiGraphics, x + 56, y + 44);
     }
 
     private void renderArrowProgress(GuiGraphics guiGraphics, int x, int y)
     {
         if (menu.isMelting())
         {
-            guiGraphics.blit(GUI_TEXTURE, x, y, 177, 17, menu.getScaledArrowProgress(),16, 256, 256);
+            guiGraphics.blit(GUI_TEXTURE, x, y, 176, 13, menu.getScaledArrowProgress(),16, 256, 256);
         }
     }
 
@@ -51,8 +56,8 @@ public class BrickFurnaceScreen extends AbstractContainerScreen<BrickFurnaceMenu
     {
         if (menu.isBurning())
         {
-            int offset = 14 - menu.getScaledBurningProgress();
-            guiGraphics.blit(GUI_TEXTURE, x, y + offset, 176, offset, 14,menu.getScaledBurningProgress(), 256, 256);
+            int offset = 13 - menu.getScaledBurningProgress();
+            guiGraphics.blit(GUI_TEXTURE, x, y + offset, 176, offset, 13,menu.getScaledBurningProgress(), 256, 256);
         }
     }
 
