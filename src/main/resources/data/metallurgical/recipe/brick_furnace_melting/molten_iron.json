@@ -8,8 +8,9 @@
   ],
   "result":
   {
-    "id": "minecraft:iron_ingot"
+      "id": "minecraft:lava",
+      "amount": 90
   },
-  "melting_time": 600,
-  "xp": 1.0
+  "melting_time": 200,
+  "experience": 1.0
 }
