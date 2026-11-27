@@ -34,23 +34,23 @@ public class BrickFurnaceMenu extends AbstractContainerMenu
         addPlayerHotbar(inv);
 
         //slots 0-3 are brick furnace melting inputs
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 0, 33,8));
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 1, 51,8));
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 2, 33,26));
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 3, 51,26));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 0, 47,8));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 1, 65,8));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 2, 47,26));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 3, 65,26));
 
         //slot 4 is the fuel input
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 4, 43,61));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 4, 56,61));
 
-        //slot 5 is the crucible input
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 5, 75,44));
-
-        //slot 6 is the output
-        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 6, 130,44));
+        //slot 5 is the melting output
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 5, 110,44));
 
         addDataSlots(data);
     }
 
+    // -----------------------------
+    // recipe progress
+    // -----------------------------
     public boolean isMelting() { return data.get(0) > 1; };
 
     public boolean isBurning() { return data.get(2) > 1; }
@@ -59,7 +59,7 @@ public class BrickFurnaceMenu extends AbstractContainerMenu
     {
         int meltingProgress = this.data.get(0);
         int maxMeltingProgress = this.data.get(1);
-        int arrowPixelWidth = 24;
+        int arrowPixelWidth = 22;
 
         return maxMeltingProgress != 0 && meltingProgress != 0 ? meltingProgress * arrowPixelWidth / maxMeltingProgress : 0;
     }
@@ -68,11 +68,14 @@ public class BrickFurnaceMenu extends AbstractContainerMenu
     {
         int fuelTime = this.data.get(2);
         int maxFuelTime = this.data.get(3);
-        int firePixelHeight = 16;
+        int firePixelHeight = 13;
 
         return maxFuelTime != 0 && fuelTime != 0 ? fuelTime * firePixelHeight / maxFuelTime : 0;
     }
 
+    // -----------------------------
+    // inventory
+    // -----------------------------
     // CREDIT GOES TO: diesieben07 | https://github.com/diesieben07/SevenCommons
     private static final int HOTBAR_SLOT_COUNT = 9;
     private static final int PLAYER_INVENTORY_ROW_COUNT = 3;
@@ -81,7 +84,7 @@ public class BrickFurnaceMenu extends AbstractContainerMenu
     private static final int VANILLA_SLOT_COUNT = HOTBAR_SLOT_COUNT + PLAYER_INVENTORY_SLOT_COUNT;
     private static final int VANILLA_FIRST_SLOT_INDEX = 0;
     private static final int BE_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
-    private static final int BE_INVENTORY_SLOT_COUNT = 7;
+    private static final int BE_INVENTORY_SLOT_COUNT = 6;
 
     @Override
     public ItemStack quickMoveStack(Player playerIn, int pIndex)
