@@ -8,7 +8,7 @@
   ],
   "result":
   {
-      "id": "minecraft:lava",
+      "id": "metallurgical:molten_iron",
       "amount": 90
   },
   "melting_time": 200,
