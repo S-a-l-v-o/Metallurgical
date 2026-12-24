@@ -17,10 +17,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class CrucibleBlockEntity extends BlockEntity
 {
-    public CrucibleBlockEntity(BlockPos pos, BlockState blockState)
-    {
-        this(MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(), pos, blockState);
-    }
+
+    // public CrucibleBlockEntity(BlockPos pos, BlockState blockState)
+    // {
+    //     this(MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(), pos, blockState);
+    // }
 
     public CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState)
     {

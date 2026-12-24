@@ -59,10 +59,10 @@ public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
     private float storedExperience = 0.0F;
     private float recipeExperience = 0.0F;
 
-    public BrickFurnaceBlockEntity(BlockPos pos, BlockState state)
-    {
-        this(MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), pos, state);
-    }
+    // public BrickFurnaceBlockEntity(BlockPos pos, BlockState state)
+    // {
+    //     this(MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), pos, state);
+    // }
 
     public BrickFurnaceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
     {
