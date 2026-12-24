@@ -18,11 +18,14 @@ public class BrickFurnaceMenu extends AbstractContainerMenu
     private final Level level;
     private final ContainerData data;
 
-    public BrickFurnaceMenu(int containerId, Inventory inv, FriendlyByteBuf extraData)
+    //----- registration constructor -----
+    public BrickFurnaceMenu(MenuType<?> type, int containerId, Inventory inv, FriendlyByteBuf extraData)
     {
         this(containerId, inv, inv.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(4));
     }
 
+    //----- server-side constructor -----
+    // used for block entity
     public BrickFurnaceMenu(int containerId, Inventory inv, BlockEntity blockEntity, ContainerData data)
     {
         super(MetallurgicalMenuTypes.BRICK_FURNACE_MENU.get(), containerId);
