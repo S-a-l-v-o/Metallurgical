@@ -41,15 +41,14 @@ public class Metallurgical
         MetallurgicalFluids.register();
         MetallurgicalBlocks.register();
         MetallurgicalBlockEntities.register();
+        MetallurgicalMenuTypes.register();
 
         MetallurgicalCreativeModeTabs.register(modEventBus);
-        MetallurgicalMenuTypes.register(modEventBus);
         MetallurgicalRecipes.register((modEventBus));
         MetallurgicalDataComponents.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerCapabilities);
-        //modEventBus.addListener(MetallurgicalCreativeModeTabs::addCreative);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
@@ -74,7 +73,7 @@ public class Metallurgical
     }
 
     // -----------------------------
-    // unused stuff
+    // other stuff
     // -----------------------------
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
@@ -82,22 +81,13 @@ public class Metallurgical
         LOGGER.info("HELLO from server starting");
     }
 
-    @EventBusSubscriber(modid = Metallurgical.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = Metallurgical.MOD_ID, value = Dist.CLIENT)
     static class ClientModEvents
     {
         @SubscribeEvent
-        public static void registerScreens(RegisterMenuScreensEvent event)
-        {
-            event.register(MetallurgicalMenuTypes.BRICK_FURNACE_MENU.get(), BrickFurnaceScreen::new);
-        }
-
-        @SubscribeEvent
         public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
         {
-            event.registerBlockEntityRenderer(
-                    MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(),
-                    CrucibleBlockEntityRenderer::new
-            );
+            event.registerBlockEntityRenderer(MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(), CrucibleBlockEntityRenderer::new);
         }
     }
 }
