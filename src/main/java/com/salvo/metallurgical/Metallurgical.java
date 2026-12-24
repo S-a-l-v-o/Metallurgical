@@ -1,15 +1,13 @@
 package com.salvo.metallurgical;
 
-import com.salvo.metallurgical.common.block.renderer.CrucibleBlockEntityRenderer;
+import com.salvo.metallurgical.client.renderer.CrucibleBlockEntityRenderer;
 import com.salvo.metallurgical.common.item.component.MetallurgicalDataComponents;
 import com.salvo.metallurgical.common.recipe.MetallurgicalRecipes;
 import com.salvo.metallurgical.common.registry.*;
-import com.salvo.metallurgical.client.screen.BrickFurnaceScreen;
 import com.tterrag.registrate.Registrate;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 import org.slf4j.Logger;
 
@@ -76,18 +74,8 @@ public class Metallurgical
     // other stuff
     // -----------------------------
     @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event)
-    {
-        LOGGER.info("HELLO from server starting");
-    }
+    public void onServerStarting(ServerStartingEvent event) {}
 
     @EventBusSubscriber(modid = Metallurgical.MOD_ID, value = Dist.CLIENT)
-    static class ClientModEvents
-    {
-        @SubscribeEvent
-        public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
-        {
-            event.registerBlockEntityRenderer(MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(), CrucibleBlockEntityRenderer::new);
-        }
-    }
+    static class ClientModEvents {}
 }
