@@ -88,7 +88,7 @@ public class BrickFurnaceBlock extends BaseEntityBlock implements EntityBlock
     // block entity logic
     // -----------------------------
     @Override
-    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new BrickFurnaceBlockEntity(blockPos, blockState); }
+    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new BrickFurnaceBlockEntity(MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), blockPos, blockState); }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)

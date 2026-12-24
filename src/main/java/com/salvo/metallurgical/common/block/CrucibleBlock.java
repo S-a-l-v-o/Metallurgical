@@ -2,6 +2,7 @@ package com.salvo.metallurgical.common.block;
 
 import com.mojang.serialization.MapCodec;
 import com.salvo.metallurgical.common.block.blockentity.CrucibleBlockEntity;
+import com.salvo.metallurgical.common.registry.MetallurgicalBlockEntities;
 import com.salvo.metallurgical.common.registry.MetallurgicalBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -65,7 +66,7 @@ public class CrucibleBlock extends BaseEntityBlock implements EntityBlock
     // block entity logic
     // -----------------------------
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new CrucibleBlockEntity(blockPos, blockState); }
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new CrucibleBlockEntity(MetallurgicalBlockEntities.CRUCIBLE_BLOCK_ENTITY.get(), blockPos, blockState); }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
