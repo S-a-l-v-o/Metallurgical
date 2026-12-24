@@ -1,4 +1,4 @@
-package com.salvo.metallurgical.common.block.renderer;
+package com.salvo.metallurgical.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -19,6 +19,9 @@ public class CrucibleBlockEntityRenderer implements BlockEntityRenderer<Crucible
 {
     public CrucibleBlockEntityRenderer(BlockEntityRendererProvider.Context context) {}
 
+    // -----------------------------
+    // fluid contents rendering
+    // -----------------------------
     @Override
     public void render(CrucibleBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay)
     {
@@ -49,9 +52,6 @@ public class CrucibleBlockEntityRenderer implements BlockEntityRenderer<Crucible
         quadTop(consumer, pose, sprite, fluidTint, light, minXZ, maxXZ, fillY);
     }
 
-    // -----------------------------
-    // quad helpers
-    // -----------------------------
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, int tint, int light, float nx, float ny, float nz)
     {
         consumer.addVertex(pose, x, y, z)
