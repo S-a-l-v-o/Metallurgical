@@ -28,7 +28,7 @@ public class MoltenMetalFluidType extends MetallurgicalFluids.TintedFluidType
         return (p, s, f) ->
         {
             MoltenMetalFluidType fluidType = new MoltenMetalFluidType(p, s, f);
-            // Hex to RGB
+            // Hex to RGB conversion
             float r = ((hexColor >> 16) & 0xFF) / 255f;
             float g = ((hexColor >> 8) & 0xFF) / 255f;
             float b = (hexColor & 0xFF) / 255f;
@@ -38,7 +38,6 @@ public class MoltenMetalFluidType extends MetallurgicalFluids.TintedFluidType
         };
     }
 
-    //SWITCHED TO PRIVATE
     private MoltenMetalFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture)
     {
         super(properties, stillTexture, flowingTexture);

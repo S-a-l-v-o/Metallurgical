@@ -88,10 +88,7 @@ public class BrickFurnaceBlock extends BaseEntityBlock implements EntityBlock
     // block entity logic
     // -----------------------------
     @Override
-    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState)
-    {
-        return new BrickFurnaceBlockEntity(blockPos, blockState);
-    }
+    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new BrickFurnaceBlockEntity(blockPos, blockState); }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)
@@ -126,11 +123,7 @@ public class BrickFurnaceBlock extends BaseEntityBlock implements EntityBlock
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType)
     {
-        if (level.isClientSide())
-        {
-            return createTickerHelper(blockEntityType, MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.clientTick(level1, blockPos, blockState));
-        }
-
+        if (level.isClientSide()) { return createTickerHelper(blockEntityType, MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.clientTick(level1, blockPos, blockState)); }
         return createTickerHelper(blockEntityType, MetallurgicalBlockEntities.BRICK_FURNACE_BLOCK_ENTITY.get(), (level1, blockPos, blockState, blockEntity) -> blockEntity.serverTick(level1, blockPos, blockState));
     }
 }

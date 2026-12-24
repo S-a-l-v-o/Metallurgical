@@ -75,21 +75,12 @@ public class CrucibleBlockEntity extends BlockEntity
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Fluid"))
-        {
-            fluidTank.readFromNBT(registries, tag.getCompound("Fluid"));
-        }
+        if (tag.contains("Fluid")) { fluidTank.readFromNBT(registries, tag.getCompound("Fluid")); }
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
-    {
-        return saveWithoutMetadata(registries);
-    }
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveWithoutMetadata(registries); }
 
     @Override
-    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket()
-    {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

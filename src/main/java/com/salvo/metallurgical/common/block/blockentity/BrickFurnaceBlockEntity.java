@@ -8,6 +8,7 @@ import com.salvo.metallurgical.common.recipe.MetallurgicalRecipes;
 import com.salvo.metallurgical.common.registry.MetallurgicalBlockEntities;
 import com.salvo.metallurgical.common.registry.MetallurgicalBlocks;
 import com.salvo.metallurgical.client.screen.BrickFurnaceMenu;
+import com.salvo.metallurgical.common.registry.MetallurgicalMenuTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -47,6 +48,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
+//TODO: hopper interactions. experience should not be rewarded when item is removed by a hopper.
 public class BrickFurnaceBlockEntity extends BlockEntity implements MenuProvider
 {
     protected final ContainerData data;

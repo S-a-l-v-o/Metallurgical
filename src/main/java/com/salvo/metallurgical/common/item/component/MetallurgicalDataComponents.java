@@ -2,6 +2,7 @@ package com.salvo.metallurgical.common.item.component;
 
 import com.salvo.metallurgical.Metallurgical;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -11,7 +12,7 @@ import java.util.function.UnaryOperator;
 
 public class MetallurgicalDataComponents
 {
-    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(Metallurgical.MOD_ID);
+    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Metallurgical.MOD_ID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> CRUCIBLE_FLUID_CONTENTS =
             register(

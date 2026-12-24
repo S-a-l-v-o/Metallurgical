@@ -56,25 +56,16 @@ public class CrucibleBlock extends BaseEntityBlock implements EntityBlock
     public static final VoxelShape VOXEL_SHAPE = Block.box(4, 0, 4, 12, 8, 12);
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
-    {
-        return VOXEL_SHAPE;
-    }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return VOXEL_SHAPE; }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state)
-    {
-        return RenderShape.MODEL;
-    }
+    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     // -----------------------------
     // block entity logic
     // -----------------------------
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState)
-    {
-        return new CrucibleBlockEntity(blockPos, blockState);
-    }
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) { return new CrucibleBlockEntity(blockPos, blockState); }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack)

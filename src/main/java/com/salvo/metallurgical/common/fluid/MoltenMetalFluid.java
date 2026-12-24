@@ -25,11 +25,16 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid
         super(properties);
     }
 
+    // -----------------------------
+    // tick logic
+    // -----------------------------
     @Override
     public void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random)
     {
         super.animateTick(level, pos, state, random);
 
+        //----- ambient sound & particles -----
+        // checking if the block above fluid is empty before adding particles
         BlockPos blockpos = pos.above();
         if (level.getBlockState(blockpos).isAir() && !level.getBlockState(blockpos).isSolidRender(level, blockpos))
         {
@@ -41,21 +46,18 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid
                 level.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0f, 0.0f, 0.0f);
                 level.playLocalSound(d0, d1, d2, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.2f + random.nextFloat() * 0.2f, 0.9f + random.nextFloat() * 0.15f, false);
             }
-
-            if (random.nextInt(200) == 0)
-            {
-                level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
-            }
+        }
+        if (random.nextInt(200) == 0)
+        {
+            level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
         }
     }
 
-    // -----------------------------
-    // fire spread logic
-    // -----------------------------
     @Override
     @SuppressWarnings("deprecation")
     public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random)
     {
+        //----- fire spreading logic -----
         if (level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK))
         {
             int i = random.nextInt(3);
@@ -119,7 +121,7 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid
     // fluid behavior
     // -----------------------------
     //TODO: fluid spread is hardcoded for all molten metals, but it would make sense for it to be dependent on the density
-    // and viscosity of each metal.
+    // and viscosity of each metal. might be too much of a pain in the ass to do though.
     @Override
     protected int getSlopeFindDistance(LevelReader level) { return level.dimensionType().ultraWarm() ? 4 : 2; }
 
