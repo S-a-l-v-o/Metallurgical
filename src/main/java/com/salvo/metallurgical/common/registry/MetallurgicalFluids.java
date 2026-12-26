@@ -31,9 +31,11 @@ import static com.salvo.metallurgical.Metallurgical.REGISTRATE;
 
 public class MetallurgicalFluids
 {
-    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_IRON = moltenMetalFluid("Iron", 2000, 2000, 1400, 10, 0xE09916, MetallurgicalTags.Fluids.MOLTEN_IRON.tag);
-    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_GOLD = moltenMetalFluid("Gold", 2000, 2000, 1400, 10, 0xED9700, MetallurgicalTags.Fluids.MOLTEN_GOLD.tag);
-    public static final FluidEntry<MoltenMetalFluid.Flowing> SLAG = moltenMetalFluid("Slag", 2000, 2000, 1400, 10, 0xE09916, MetallurgicalTags.Fluids.MOLTEN_IRON.tag);
+    //----- vanilla molten metals -----
+    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_IRON = moltenMetalFluid("Iron", 2000, 2000, 1400, 10, 0xB51F04, MetallurgicalTags.Fluids.MOLTEN_IRON.tag);
+    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_GOLD = moltenMetalFluid("Gold", 2000, 2000, 1400, 10, 0xF5C146, MetallurgicalTags.Fluids.MOLTEN_GOLD.tag);
+    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_COPPER = moltenMetalFluid("Copper", 2000, 2000, 1400, 10, 0xFE7A13, MetallurgicalTags.Fluids.MOLTEN_COPPER.tag);
+    public static final FluidEntry<MoltenMetalFluid.Flowing> MOLTEN_NETHERITE = moltenMetalFluid("Netherite", 2000, 2000, 1400, 10, 0x780E01, MetallurgicalTags.Fluids.MOLTEN_NETHERITE.tag);
 
     private static FluidEntry<MoltenMetalFluid.Flowing> moltenMetalFluid(String metal, int temperature, int viscosity, int density, int lightLevel, int color, TagKey<Fluid> tag)
     {

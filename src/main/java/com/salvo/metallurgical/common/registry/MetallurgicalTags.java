@@ -31,7 +31,8 @@ public class MetallurgicalTags
 
         MOLTEN_IRON(COMMON),
         MOLTEN_COPPER(COMMON),
-        MOLTEN_GOLD(COMMON);
+        MOLTEN_GOLD(COMMON),
+        MOLTEN_NETHERITE(COMMON);
 
         public final TagKey<Fluid> tag;
 
