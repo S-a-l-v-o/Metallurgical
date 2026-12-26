@@ -24,37 +24,35 @@ public class MetallurgicalCreativeModeTabs
                     .icon(() -> MetallurgicalBlocks.CRUCIBLE.get().asItem().getDefaultInstance())
                     .build());
 
-    /*
-    public static void addCreative(BuildCreativeModeTabContentsEvent event)
-    {
-        if (event.getTabKey().equals(METALLURGICAL_MAIN_TAB.getKey()))
-        {
-            for (RegistryEntry<Item, ?> item : REGISTRATE.getAll(Registries.ITEM))
-            {
-                //if (item.get() instanceof BucketItem) continue; // fluid buckets are already added to their tab during fluid registration
-                if (blacklist().contains(item)) continue;
-                event.accept(item.get());
-            }
-        }
-        if (event.getTabKey().equals(METALLURGICAL_MOLTEN_FLUIDS_TAB.getKey()))
-        {
-            for (RegistryEntry<Item, ?> item : REGISTRATE.getAll(Registries.ITEM))
-            {
-                if (!(item.get() instanceof BucketItem)) continue;
-                if (blacklist().contains(item)) continue;
-                event.accept(item.get());
-            }
-        }
-    }
-    */
-
-    public static List<RegistryEntry<Item, ? extends Item>> blacklist()
-    {
-        List<RegistryEntry<Item, ? extends Item>> list = new ArrayList<>();
-        // add items to exclude from displaying in creative tabs
-        // eg. list.add(MetallurgicalItems.BLACKLISTED_ITEM.get());
-        return list;
-    }
+    // public static void addCreative(BuildCreativeModeTabContentsEvent event)
+    // {
+    //     if (event.getTabKey().equals(METALLURGICAL_MAIN_TAB.getKey()))
+    //     {
+    //         for (RegistryEntry<Item, ?> item : REGISTRATE.getAll(Registries.ITEM))
+    //         {
+    //             //if (item.get() instanceof BucketItem) continue; // fluid buckets are already added to their tab during fluid registration
+    //             if (blacklist().contains(item)) continue;
+    //             event.accept(item.get());
+    //         }
+    //     }
+    //     if (event.getTabKey().equals(METALLURGICAL_MOLTEN_FLUIDS_TAB.getKey()))
+    //     {
+    //         for (RegistryEntry<Item, ?> item : REGISTRATE.getAll(Registries.ITEM))
+    //         {
+    //             if (!(item.get() instanceof BucketItem)) continue;
+    //             if (blacklist().contains(item)) continue;
+    //             event.accept(item.get());
+    //         }
+    //     }
+    // }
+    //
+    // public static List<RegistryEntry<Item, ? extends Item>> blacklist()
+    // {
+    //     List<RegistryEntry<Item, ? extends Item>> list = new ArrayList<>();
+    //     // add items to exclude from displaying in creative tabs
+    //     // eg. list.add(MetallurgicalItems.BLACKLISTED_ITEM.get());
+    //     return list;
+    // }
 
     public static void register(IEventBus eventBus)
     {
