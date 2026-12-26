@@ -5,6 +5,7 @@ import com.salvo.metallurgical.common.item.component.MetallurgicalDataComponents
 import com.salvo.metallurgical.common.recipe.MetallurgicalRecipes;
 import com.salvo.metallurgical.common.registry.*;
 import com.tterrag.registrate.Registrate;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -54,7 +55,7 @@ public class Metallurgical
     // -----------------------------
     // mod event bus subscribers
     // -----------------------------
-    private void commonSetup(FMLCommonSetupEvent event) {}
+    private void commonSetup(FMLCommonSetupEvent event) { LOGGER.info("HELLO FROM COMMON SETUP"); }
 
     public void registerCapabilities(RegisterCapabilitiesEvent event)
     {
@@ -74,8 +75,12 @@ public class Metallurgical
     // other stuff
     // -----------------------------
     @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {}
+    public void onServerStarting(ServerStartingEvent event) { LOGGER.info("HELLO from server starting"); }
 
     @EventBusSubscriber(modid = Metallurgical.MOD_ID, value = Dist.CLIENT)
-    static class ClientModEvents {}
+    static class ClientModEvents
+    {
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) { LOGGER.info("HELLO from Client Setup");}
+    }
 }
